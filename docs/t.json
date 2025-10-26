@@ -1,0 +1,113 @@
+{
+  "resultados_completos": {
+    "estrategia1": {
+      "id": "estrategia1",
+      "config": {
+        "numero_maximo_pares": 3,
+        "saldo_inicial": 1000,
+        "taxa_padrao": 0.001
+      },
+      "parametros": {
+        "corte": {
+          "min": 0
+        },
+        "json": "trades0_b.json",
+        "data": {
+          "inicio": 1704067200000,
+          "fim": 1719792000000
+        }
+      },
+      "resultado_simulacao": {
+        "trades_executados": [],
+        "trades_ignorados": [],
+        "historico_saldo": [],
+        "historico_operacoes": [],
+        "saldo_inicial": 1000.0,
+        "saldo_final": 1000.0,
+        "taxas_total": 0.0,
+        "lucro_total": 0.0,
+        "perda_total": 0.0,
+        "numero_transacoes": 0,
+        "numero_maximo_posicoes_abertas": 3
+      },
+      "metricas": {
+        "saldo_inicial": 1000.0,
+        "saldo_final": 1000.0,
+        "resultado_liquido": 0.0,
+        "rentabilidade": 0.0,
+        "total_operacoes": 0,
+        "operacoes_com_lucro": 0,
+        "operacoes_com_prejuizo": 0,
+        "win_rate": 0.0,
+        "avg_win": 0.0,
+        "avg_loss": 0.0,
+        "expectancy": 0.0,
+        "profit_factor": 0.0,
+        "drawdown": 0.0,
+        "lucro_total": 0,
+        "perda_total": 0,
+        "taxas_total": 0,
+        "media_rentabilidade": 0.0,
+        "melhor_trade": null,
+        "pior_trade": null,
+        "numero_maximo_posicoes_abertas": 3,
+        "win_rate_predicao": 34.63,
+        "rmse": 1.17,
+        "auc": 0.5758520743974291,
+        "top-10": 0.8,
+        "top-5": 0.8,
+        "trades": 1893,
+        "acertos": 249,
+        "erros": 470,
+        "taxa_acerto": 34.63,
+        "lucro_global": 382.2063293843307,
+        "perda_global": -796.2570028245332,
+        "lucro_medio": 2.554028986559723
+      }
+    }
+  },
+  "resumos": {
+    "estrategia1": {
+      "id": "estrategia1",
+      "saldo_final": 1000.0,
+      "rentabilidade": 0.0,
+      "win_rate": 0.0,
+      "total_operacoes": 0,
+      "lucro_total": 0,
+      "perda_total": 0,
+      "expectancy": 0.0,
+      "profit_factor": 0.0,
+      "operacoes_com_lucro": 0,
+      "operacoes_com_prejuizo": 0,
+      "rmse": 1.17,
+      "trades": 1893,
+      "acertos": 249,
+      "erros": 470,
+      "taxa_acerto": 34.63,
+      "lucro_global": 382.2063293843307,
+      "perda_global": -796.2570028245332
+    }
+  },
+  "ranking_por_rentabilidade": {
+    "estrategia1": {
+      "id": "estrategia1",
+      "saldo_final": 1000.0,
+      "rentabilidade": 0.0,
+      "win_rate": 0.0,
+      "total_operacoes": 0,
+      "lucro_total": 0,
+      "perda_total": 0,
+      "expectancy": 0.0,
+      "profit_factor": 0.0,
+      "operacoes_com_lucro": 0,
+      "operacoes_com_prejuizo": 0,
+      "rmse": 1.17,
+      "trades": 1893,
+      "acertos": 249,
+      "erros": 470,
+      "taxa_acerto": 34.63,
+      "lucro_global": 382.2063293843307,
+      "perda_global": -796.2570028245332
+    }
+  }
+}

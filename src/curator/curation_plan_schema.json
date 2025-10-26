@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CurationPlan",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "window": {
+          "type": "object",
+          "properties": {
+            "train_start": {
+              "type": "string"
+            },
+            "train_end": {
+              "type": "string"
+            },
+            "future_start": {
+              "type": "string"
+            },
+            "future_end": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "version"
+      ]
+    },
+    "stage1": {
+      "type": "object",
+      "properties": {
+        "decimals": {
+          "type": "integer"
+        },
+        "use_zscore_for_hash": {
+          "type": "boolean"
+        },
+        "groupby_keys_top": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "feature_subset": {
+          "type": "object",
+          "properties": {
+            "anchors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tiers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "features": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "max_add": {
+                    "type": "integer"
+                  },
+                  "min_gain_auc": {
+                    "type": "number"
+                  },
+                  "max_corr": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "features"
+                ]
+              }
+            },
+            "max_total_features": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "anchors"
+          ]
+        },
+        "keep_per_bin": {
+          "type": "object",
+          "properties": {
+            "neg": {
+              "type": "integer"
+            },
+            "zero": {
+              "type": "integer"
+            },
+            "pos": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "neg",
+            "zero",
+            "pos"
+          ]
+        },
+        "lucro_field": {
+          "type": "string"
+        },
+        "lucro_zero_eps": {
+          "type": "number"
+        },
+        "min_time_gap_seconds": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "keep_per_bin",
+        "feature_subset"
+      ]
+    },
+    "stage2": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "normalize": {
+          "type": "string"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "outcome_guard_enabled": {
+          "type": "boolean"
+        },
+        "delta_lucro_min": {
+          "type": "number"
+        },
+        "keep_if_opposite_sign": {
+          "type": "boolean"
+        },
+        "retain_sampling": {
+          "type": "string"
+        },
+        "min_fraction": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "enabled",
+        "normalize",
+        "metric",
+        "threshold"
+      ]
+    },
+    "outliers": {
+      "type": "object",
+      "properties": {
+        "per_feature_iqr": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "feature": {
+                "type": "string"
+              },
+              "lower": {
+                "type": "number"
+              },
+              "upper": {
+                "type": "number"
+              },
+              "by_class": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "feature",
+              "lower",
+              "upper"
+            ]
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "properties": {
+        "ks_drift_topn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "high_corr_pairs": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "class_ratio_target": {
+          "type": "number"
+        },
+        "class_ratio_window": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    }
+  },
+  "required": [
+    "stage1",
+    "stage2"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "version": "1.0",
+    "created_at": "now",
+    "notes": "Plano padrão derivado da nossa conversa. Ajuste anchors/tiers e keep_per_bin conforme sua janela.",
+    "window": {
+      "train_start": "YYYY-MM-01",
+      "train_end": "YYYY-MM-01 + 6m",
+      "future_start": "train_end",
+      "future_end": "train_end + 1m"
+    }
+  },
+  "stage1": {
+    "decimals": 0,
+    "use_zscore_for_hash": true,
+    "groupby_keys_top": [
+      "symbol"
+    ],
+    "feature_subset": {
+      "anchors": [
+        "volume1c"
+      ],
+      "tiers": [
+        {
+          "features": [
+            "signal1c"
+          ],
+          "max_add": 1,
+          "min_gain_auc": 0.0015,
+          "max_corr": 0.95
+        },
+        {
+          "features": [
+            "bandwidth1c",
+            "atr1c",
+            "mm20_1c",
+            "force15m9"
+          ],
+          "max_add": 2,
+          "min_gain_auc": 0.001,
+          "max_corr": 0.92
+        },
+        {
+          "features": [
+            "mm50_1c",
+            "volume6c",
+            "histograma1c",
+            "rsi_dist_peso_adx",
+            "estocasticoK6c",
+            "force30m9"
+          ],
+          "max_add": 2,
+          "min_gain_auc": 0.0008,
+          "max_corr": 0.9
+        }
+      ],
+      "max_total_features": 8
+    },
+    "keep_per_bin": {
+      "neg": 30,
+      "zero": 5,
+      "pos": 90
+    },
+    "lucro_field": "porcentagemVariacao",
+    "lucro_zero_eps": 0.001,
+    "min_time_gap_seconds": 1800
+  },
+  "stage2": {
+    "enabled": true,
+    "normalize": "zscore",
+    "metric": "euclidean",
+    "threshold": 12.0,
+    "outcome_guard_enabled": true,
+    "delta_lucro_min": 0.003,
+    "keep_if_opposite_sign": true,
+    "retain_sampling": "time_spread",
+    "min_fraction": {
+      "zero": 0.1,
+      "pos": 0.95
+    }
+  },
+  "outliers": {
+    "per_feature_iqr": [
+      {
+        "feature": "volume1c",
+        "lower": 0.2,
+        "upper": 99.8,
+        "by_class": false
+      },
+      {
+        "feature": "signal1c",
+        "lower": 0.2,
+        "upper": 99.8,
+        "by_class": false
+      }
+    ]
+  },
+  "diagnostics": {
+    "ks_drift_topn": [],
+    "high_corr_pairs": [],
+    "class_ratio_target": 2.4,
+    "class_ratio_window": [
+      2.0,
+      2.8
+    ]
+  }
+}

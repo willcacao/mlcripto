@@ -1,0 +1,59 @@
+Sugestões de Alto Impacto para Crypto + XGBoost
+1. Market Regime Awareness (Impacto ALTO)
+@dataclass
+class Stage1Config:
+    # ... campos existentes ...
+    market_regime_field: Optional[str] = "market_regime"  # bull/bear/sideways
+    regime_balanced_sampling: bool = True
+    regime_weights: Dict[str, float] = field(default_factory=lambda: {
+        "bull": 1.0, "bear": 1.5, "sideways": 0.8
+    })
+Por quê: XGBoost com dados de bull market pode falhar miseravelmente em bear market. Garantir representação balanceada de regimes é crucial.
+2. Volatility-Based Feature Selection (Impacto ALTO)
+@dataclass
+class Stage1Config:
+    # ... campos existentes ...
+    volatility_adaptive_features: bool = True
+    high_vol_threshold: float = 0.05  # 5% volatility
+    low_vol_features: List[str] = field(default_factory=lambda: ["ma", "rsi", "support_resistance"])
+    high_vol_features: List[str] = field(default_factory=lambda: ["momentum", "volume_spike", "orderbook_imbalance"])
+Por quê: Em crypto, features relevantes mudam drasticamente com volatilidade. RSI funciona em sideways, momentum em breakouts.
+3. Temporal Decay para Crypto (Impacto MÉDIO-ALTO)
+@dataclass
+class Stage1Config:
+    # ... campos existentes ...
+    temporal_decay_enabled: bool = True
+    decay_half_life_hours: float = 72.0  # 3 dias para crypto
+    recent_data_boost: float = 1.5
+Implementação: Peso maior para dados mais recentes no keep_per_bin.
+Por quê: Crypto muda MUITO rápido. Dados de 1 semana atrás podem ser menos relevantes que dados de ontem.
+4. Outcome-Aware Feature Pruning (Impacto MÉDIO)
+def _prune_noisy_features(self, rows: List[Dict], feats: List[str]) -> List[str]:
+    """Remove features com baixa correlação com lucro"""
+    lucro_field = self.cfg.stage1.lucro_field
+    
+    correlations = {}
+    for feat in feats:
+        x_vals = [self._fd(r).get(feat, 0.0) for r in rows]
+        y_vals = [r.get(lucro_field, 0.0) for r in rows]
+        
+        # correlação de Spearman (mais robusta para crypto)
+        from scipy.stats import spearmanr
+        corr, p_val = spearmanr(x_vals, y_vals)
+        
+        if p_val < 0.05 and abs(corr) > 0.02:  # threshold baixo para crypto
+            correlations[feat] = abs(corr)
+    
+    # manter top 80% das features por correlação
+    sorted_feats = sorted(correlations.items(), key=lambda x: x[1], reverse=True)
+    keep_count = max(10, int(len(sorted_feats) * 0.8))
+    
+    return [feat for feat, _ in sorted_feats[:keep_count]]
+5. Extreme Value Preservation (Impacto MÉDIO)
+@dataclass
+class Stage1Config:
+    # ... campos existentes ...
+    preserve_extreme_moves: bool = True
+    extreme_lucro_threshold: float = 0.03  # 3% moves
+    extreme_multiplier: int = 3  # manter 3x mais exemplos extremos
+Por quê: Em crypto, os movimentos extremos (>3%) são raros mas super informativos para o XGBoost aprender padrões de breakout/crash.
